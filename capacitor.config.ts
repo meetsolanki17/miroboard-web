@@ -2,8 +2,8 @@ import { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.chatlux.app',
-  appName: 'ChatLux',
-  webDir: 'dist',
+  appName: 'Miroboard',
+  webDir: 'build',
   bundledWebRuntime: false,
   server: {
     androidScheme: 'https',

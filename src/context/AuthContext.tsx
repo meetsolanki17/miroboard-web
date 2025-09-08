@@ -4,7 +4,7 @@ import api from '../api/api'
 type AuthCtx = {
   user: any | null
   token: string | null
-  login: (email: string, password: string) => Promise<boolean>
+  login: (email: string, password: string, fcmToken: string) => Promise<boolean>
   logout: () => void
 }
 
@@ -21,9 +21,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     else localStorage.removeItem('token')
   }, [token])
 
-  const login = async (email: string, password: string) => {
+  const login = async (email: string, password: string, fcmToken: string) => {
     try {
-      const res = await api.post('/auth/login', { email, password })
+      const res = await api.post('/auth/login', { email, password, fcmToken })
       const data = res.data;
       setUser(data.data.user)
       localStorage.setItem('user', JSON.stringify(data.data.user));
@@ -37,6 +37,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const logout = () => {
     setUser(null)
     setToken(null)
+    localStorage.removeItem('user')
   }
 
   return <AuthContext.Provider value={{ user, token, login, logout }}>{children}</AuthContext.Provider>
