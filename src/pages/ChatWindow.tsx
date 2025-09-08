@@ -6,6 +6,7 @@ import { connectSocket, getSocket } from '../services/socket'
 import { IonIcon } from '@ionic/react'
 import { arrowBack } from 'ionicons/icons'
 import { Keyboard } from '@capacitor/keyboard'
+import { Capacitor } from '@capacitor/core'
 
 export default function ChatWindow() {
   const { id } = useParams<{ id: string }>()
@@ -28,7 +29,9 @@ export default function ChatWindow() {
   }, [messages]);
   
   useEffect(() => {
-    Keyboard.show()
+    if (Capacitor.getPlatform() === 'android') {
+      Keyboard.show()
+    }
   }, [])
 
   useEffect(() => {

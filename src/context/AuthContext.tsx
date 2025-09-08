@@ -1,10 +1,13 @@
 import React, { createContext, useState, useContext, useEffect } from 'react'
 import api from '../api/api'
+import { GoogleAuth } from '@codetrix-studio/capacitor-google-auth'
+import { Capacitor } from '@capacitor/core'
 
 type AuthCtx = {
   user: any | null
   token: string | null
   login: (email: string, password: string, fcmToken: string) => Promise<boolean>
+  googleLogin: (idToken: string, fcmToken: string) => Promise<boolean>
   logout: () => void
 }
 
@@ -34,13 +37,37 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }
 
-  const logout = () => {
-    setUser(null)
-    setToken(null)
-    localStorage.removeItem('user')
+  const googleLogin = async (idToken: string, fcmToken: string) => {
+    try {
+      const res = await api.post('/auth/google', { idToken, fcmToken })
+      const data = res.data;
+      setUser(data.data.user)
+      localStorage.setItem('user', JSON.stringify(data.data.user));
+      setToken(data.data.token)
+      return true
+    } catch {
+      return false
+    }
   }
 
-  return <AuthContext.Provider value={{ user, token, login, logout }}>{children}</AuthContext.Provider>
+const logout = async () => {
+  try {
+    if (Capacitor.isNativePlatform()) {
+      await GoogleAuth.signOut();
+      console.log("Login out")
+    }
+  } catch (err) {
+    console.warn('Google sign out failed:', err);
+  }
+
+  // clear app state
+  setUser(null);
+  setToken(null);
+  localStorage.removeItem('user');
+  localStorage.removeItem('token');
+};
+
+  return <AuthContext.Provider value={{ user, token, login, googleLogin, logout }}>{children}</AuthContext.Provider>
 }
 
 export const useAuth = () => {

@@ -1,24 +1,26 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { initPush } from '../services/push'
 import { Capacitor } from '@capacitor/core'
 import { IonSpinner } from '@ionic/react'
+import { GoogleAuth } from '@codetrix-studio/capacitor-google-auth'
 
 export default function Login() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
+  const [googleLoading, setGoogleLoading] = useState(false)
   const [error, setError] = useState('')
   const auth = useAuth()
   const nav = useNavigate()
 
   const submit = async () => {
-    if (loading) return // prevent double submit
+    if (loading || googleLoading) return // prevent double submit
     setError('')
     setLoading(true)
     try {
-      if (Capacitor.getPlatform() === 'android') {
+    if (Capacitor.isNativePlatform() && GoogleAuth) {
         await initPush()
       }
       const fcmToken = localStorage.getItem('fcmToken')
@@ -32,6 +34,32 @@ export default function Login() {
       setError('Something went wrong. Please try again.')
     } finally {
       setLoading(false)
+    }
+  }
+
+  async function handleGoogleLogin() {
+    if (loading || googleLoading) return;
+    setError('')
+    setGoogleLoading(true)
+    try {
+      const googleUser = await GoogleAuth.signIn();
+      const idToken = googleUser.authentication.idToken;
+      console.log("Id token is generate : ", idToken)
+      if (Capacitor.getPlatform() === 'android') {
+        await initPush()
+      }
+      const fcmToken = localStorage.getItem('fcmToken')
+      const ok = await auth.googleLogin(idToken, fcmToken || '');
+      if (ok) {
+        nav('/chats');
+      } else {
+        setError('Google login failed. Please try again.');
+      }
+    } catch (err) {
+      console.error(err);
+      setError('An error occurred during Google login.');
+    } finally {
+      setGoogleLoading(false);
     }
   }
 
@@ -61,16 +89,32 @@ export default function Login() {
 
         <button
           onClick={submit}
-          disabled={loading}
+          disabled={loading || googleLoading}
           className={`w-full py-2 rounded text-white flex items-center justify-center ${
-            loading ? 'bg-gray-700' : 'bg-black'
+            (loading || googleLoading) ? 'bg-gray-700' : 'bg-black'
           }`}
         >
           {loading ? 
           <>
-            <IonSpinner name='crescent' /> Login 
+            <IonSpinner name='crescent' />&nbsp;Logging in...
           </>
           : 'Login'}
+        </button>
+        <div className="flex items-center my-4">
+          <div className="flex-grow border-t border-gray-300"></div>
+          <span className="flex-shrink mx-4 text-gray-400">or</span>
+          <div className="flex-grow border-t border-gray-300"></div>
+        </div>
+        <button
+          onClick={handleGoogleLogin}
+          disabled={loading || googleLoading}
+          className={`w-full py-2 rounded text-white flex items-center justify-center bg-red-600 hover:bg-red-700 ${ (loading || googleLoading) ? 'opacity-50' : ''}`}
+        >
+          {googleLoading ? 
+          <>
+            <IonSpinner name='crescent' />&nbsp;Signing in...
+          </>
+          : 'Sign in with Google'}
         </button>
       </div>
     </div>

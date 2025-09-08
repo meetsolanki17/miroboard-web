@@ -27,8 +27,8 @@ export default function ChatList() {
     fetch();
   }, [auth.token]);
 
-  const handleLogout = () => {
-    auth.logout();
+  const handleLogout = async() => {
+    await auth.logout();
     nav('/login');
   };
 
