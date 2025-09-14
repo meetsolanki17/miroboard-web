@@ -1,0 +1,12 @@
+
+:root {
+  --primary-color: #000000;
+  --secondary-color: #FFFFFF;
+  --background-color: #F5F5F5;
+  --input-background: #FFFFFF;
+  --input-border-color: #E0E0E0;
+  --text-color: #000000;
+  --placeholder-color: #9E9E9E;
+  --border-radius: 12px;
+  --font-family: 'Inter', sans-serif;
+}

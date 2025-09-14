@@ -2,7 +2,7 @@ import { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.chatlux.app',
-  appName: 'Miroboard',
+  appName: 'Blink',
   webDir: 'build',
   bundledWebRuntime: false,
   server: {

@@ -15,7 +15,7 @@ const AuthContext = createContext<AuthCtx | undefined>(undefined)
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const localUser = localStorage.getItem('user');
-  console.log("Local user from storage", localUser);
+  // console.log("Local user from storage", localUser);
   const [user, setUser] = useState<any | null>(localUser ? JSON.parse(localUser) : null)
   const [token, setToken] = useState<string | null>(localStorage.getItem('token'))
 
@@ -65,6 +65,7 @@ const logout = async () => {
   setToken(null);
   localStorage.removeItem('user');
   localStorage.removeItem('token');
+  localStorage.removeItem('chatList');
 };
 
   return <AuthContext.Provider value={{ user, token, login, googleLogin, logout }}>{children}</AuthContext.Provider>
