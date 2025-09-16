@@ -1,0 +1,148 @@
+/* ChatWindow Styles */
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  background-color: var(--background-color);
+  font-family: var(--font-family);
+  z-index: 1000;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  background-color: var(--secondary-color);
+  border-bottom: 1px solid var(--input-border-color);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.backIcon {
+  font-size: 24px;
+  cursor: pointer;
+  margin-right: 15px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-right: 15px;
+  object-fit: cover;
+}
+
+.headerTitle {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.messageContainer {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.messageWrapper {
+  display: flex;
+  margin-bottom: 5px;
+}
+
+.messageBubble {
+  max-width: 70%;
+  padding: 6px 15px;
+  border-radius: 14px;
+  display: flex;
+  gap: 10px;
+}
+
+.sentBubble {
+  background-color: var(--primary-color);
+  color: var(--secondary-color);
+  border-bottom-right-radius: 5px;
+}
+
+.receivedBubble {
+  background-color: var(--secondary-color);
+  color: var(--text-color);
+  border-bottom-left-radius: 5px;
+}
+
+.messageText {
+  margin: 0;
+  font-size: 16px;
+}
+
+.messageTime {
+  margin: 5px 0 0 0;
+  font-size: 10px;
+  text-align: right;
+  opacity: 0.7;
+}
+
+.inputContainer {
+  display: flex;
+  align-items: center;
+  padding: 4px 12px;
+  margin-top: 10px;
+  border-top: 1px solid var(--input-border-color);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.input {
+  flex: 1;
+  border: none;
+  padding: 12px;
+  border-radius: var(--border-radius);
+  background-color: var(--input-background);
+  color: var(--text-color);
+  margin-right: 16px;
+}
+
+.sendButton {
+  background: var(--primary-color);
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.sendIcon {
+  color: var(--secondary-color);
+  font-size: 22px;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .header {
+    padding: 12px;
+  }
+  
+  .headerTitle {
+    font-size: 18px;
+  }
+  
+  .avatar {
+    width: 35px;
+    height: 35px;
+  }
+  
+  .messageContainer {
+    padding: 15px;
+  }
+  
+  .messageBubble {
+    max-width: 85%;
+  }
+  
+  .inputContainer {
+    padding: 8px 12px;
+  }
+}

@@ -1,14 +1,14 @@
 import React, { useEffect } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
-import Login from './pages/Login'
-import ChatList from './pages/ChatList'
-import ChatWindow from './pages/ChatWindow'
+import Login from './pages/Login/Login'
+import ChatList from './pages/ChatList/ChatList'
 import Profile from './pages/Profile'
 import { AuthProvider } from './context/AuthContext'
 import { initPush } from './services/push'
 import { Capacitor } from '@capacitor/core'
 import { GoogleAuth } from '@codetrix-studio/capacitor-google-auth'
 import PrivateRoute from './PrivateRoute'
+import ChatWindow from './pages/ChatWindow/ChatWindow'
 
 export default function App() {
   useEffect(() => {
@@ -29,7 +29,7 @@ export default function App() {
         <Route path='/' element={<Navigate to='/chats' replace />} />
         <Route path='/login' element={<Login />} />
         <Route path='/chats' element={<PrivateRoute><ChatList /></PrivateRoute>} />
-        <Route path='/chat' element={<PrivateRoute><ChatWindow /></PrivateRoute>} />
+        <Route path='/chat' element={<PrivateRoute><ChatWindow  /></PrivateRoute>} />
         <Route path='/profile' element={<PrivateRoute><Profile /></PrivateRoute>} />
 
         <Route path='*' element={<Navigate to='/chats' replace />} />

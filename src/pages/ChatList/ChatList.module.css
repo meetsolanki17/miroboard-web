@@ -1,0 +1,176 @@
+/* ChatList Styles */
+.container {
+  background-color: #F5F5F5;
+  font-family: Inter, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  z-index: 500;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background-color: #FFFFFF;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.logoContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.logo {
+  width: 25px;
+  /* height: 20px; */
+  border-radius: 50%;
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.headerTitle {
+  font-size: 24px;
+  font-weight: bold;
+  color: #000;
+  margin-top: 3px;
+}
+
+.headerIcons {
+  display: flex;
+  align-items: center;
+}
+
+.icon {
+  font-size: 24px;
+  color: #000000;
+  margin-left: 20px;
+  cursor: pointer;
+}
+
+.searchInput {
+  width: calc(100% - 40px);
+  margin: 20px 20px;
+  padding: 10px 15px;
+  font-size: 16px;
+  border-radius: 12px;
+  border: 1px solid #DDD;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.chatList {
+  padding: 0 20px 20px;
+  flex: 1;
+  overflow-y: auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.chatItem {
+  display: flex;
+  align-items: center;
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 15px;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-right: 15px;
+  object-fit: cover;
+}
+
+.chatDetails {
+  flex: 1;
+}
+
+.chatName {
+  font-size: 16px;
+  font-weight: bold;
+  color: #000000;
+  margin-bottom: 0px;
+}
+
+.chatPreview {
+  font-size: 14px;
+  color: #9E9E9E;
+}
+
+.fabContainer {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+}
+
+.fab {
+  background-color: #007AFF;
+  color: white;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
+  cursor: pointer;
+}
+
+.fabIcon {
+  font-size: 30px;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .header {
+    padding: 15px;
+  }
+  
+  .headerTitle {
+    font-size: 20px;
+  }
+  
+  .searchInput {
+    margin: 15px;
+    width: calc(100% - 30px);
+  }
+  
+  .chatList {
+    padding: 0 15px 15px;
+  }
+  
+  .chatItem {
+    padding: 12px;
+    margin-bottom: 6px;
+  }
+  
+  .avatar {
+    width: 45px;
+    height: 45px;
+  }
+  
+  .fabContainer {
+    bottom: 20px;
+    right: 20px;
+  }
+  
+  .fab {
+    width: 50px;
+    height: 50px;
+  }
+}
